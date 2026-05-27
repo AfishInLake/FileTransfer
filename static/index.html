@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文件传输</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="namePage" class="auth-page">
+  <div class="auth-card">
+    <h1>文件传输</h1>
+    <p class="auth-sub">设置你的设备名称</p>
+    <input type="text" id="nameInput" class="token-input" placeholder="设备名称" autocomplete="off" maxlength="20">
+    <button id="nameBtn" class="token-btn">进入</button>
+  </div>
+</div>
+
+<div id="mainPage" class="container hidden">
+  <header>
+    <h1>文件传输</h1>
+    <p class="subtitle">在同一局域网内，打开 <span id="serverAddr">__SERVER_ADDR__</span> 即可访问</p>
+  </header>
+
+  <div class="main">
+    <div class="file-section">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="shared">共享文件</button>
+        <button class="mode-tab" data-mode="direct">直传设备</button>
+      </div>
+
+      <div id="sharedMode">
+        <div class="file-header">
+          <h2>已上传文件</h2>
+          <button class="refresh-btn" id="refreshBtn" title="刷新列表">刷新</button>
+        </div>
+        <div id="fileList"></div>
+      </div>
+
+      <div id="directMode" class="hidden">
+        <div class="file-header">
+          <h2>在线设备</h2>
+          <span class="device-count" id="deviceCount"></span>
+        </div>
+        <div id="deviceList"></div>
+      </div>
+    </div>
+
+    <div class="upload-side">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-inner">
+          <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 34V14M16 22l8-8 8 8"/><path d="M10 29v7a4 4 0 004 4h20a4 4 0 004-4v-7"/></svg>
+          <p class="upload-text" id="uploadText">拖拽文件到此处<br>或 <span class="browse">点击浏览</span></p>
+          <p class="upload-hint" id="uploadHint">单文件最大 500MB</p>
+        </div>
+        <input type="file" id="fileInput" multiple hidden>
+      </div>
+
+      <div id="progressBar" class="progress-bar hidden">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-label" id="progressLabel"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

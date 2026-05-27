@@ -1,0 +1,19 @@
+# compiled binary
+filetransfer
+filetransfer.exe
+
+# uploads directory (user data)
+uploads/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# tools
+.playwright-mcp/
+
+# OS
+.DS_Store
+Thumbs.db
